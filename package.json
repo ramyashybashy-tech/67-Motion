@@ -1,0 +1,12 @@
+{
+  "name": "67-motion-studio",
+  "version": "5.13.0",
+  "private": true,
+  "type": "module",
+  "description": "67 Motion: web rebuild of the Soul Motion (Soul Studio) editor with no accounts, no login and no auth sessions.",
+  "scripts": {
+    "start": "node server/server.mjs",
+    "dev": "node server/server.mjs",
+    "check": "node --check server/server.mjs && node --check server/assistant.mjs && node --check public/js/app.js && node --check public/js/store.js && node --check public/js/effects.js && node --check public/js/renderer.js && node --check public/js/editor.js && node --check public/js/home.js && node --check public/js/ui.js && node --check public/js/theme.js && node --check public/js/textfx.js && node --check public/js/fxrecipes.js && node --check public/js/fxutil.js && node --check public/js/fxwarp.js && node --check public/js/fxpixel.js && node --check public/js/fx3d.js && node --check public/js/fxpatterns.js && node --check public/js/fxengine.js"
+  }
+}

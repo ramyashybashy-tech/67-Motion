@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-bg="aurora" data-font="system" data-glow-buttons="on" data-glow-cards="on" data-motion="on">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0b0b0b" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="67 Motion" />
+  <title>67 Motion — Studio</title>
+  <link rel="icon" href="/assets/img/logo-192.png" />
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon-67.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <script>
+    // Apply the saved appearance early so the first paint already has the right accent and glow.
+    try {
+      var t = JSON.parse(localStorage.getItem('soulmotion.theme.v1') || '{}');
+      var r = document.documentElement;
+      var a = /^#[0-9a-f]{6}$/i.test(t.accent || '') ? t.accent : '#d7f84a';
+      r.style.setProperty('--lime', a);
+      var n = parseInt(a.slice(1), 16);
+      r.style.setProperty('--accent-rgb', ((n >> 16) & 255) + ', ' + ((n >> 8) & 255) + ', ' + (n & 255));
+      r.style.setProperty('--glow', String((t.glow == null ? 55 : t.glow) / 100));
+      r.dataset.bg = t.bg || 'aurora';
+      r.dataset.font = t.font || 'system';
+      r.dataset.glowButtons = t.glowButtons === false ? 'off' : 'on';
+      r.dataset.glowCards = t.glowCards === false ? 'off' : 'on';
+      r.dataset.motion = t.motion === false ? 'off' : 'on';
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/theme.css" />
+</head>
+<body>
+  <div id="app"></div>
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
