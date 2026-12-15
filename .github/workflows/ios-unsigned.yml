@@ -1,8 +1,5 @@
-name: Build 67 Motion IPA (unsigned)
+﻿name: Build 67 Motion IPA (unsigned)
 
-# Builds an unsigned .ipa on a cloud Mac (GitHub Actions) so no Mac is needed.
-# Download the artifact "67Motion-unsigned-ipa", unzip it, then sign/install the
-# 67Motion.ipa on the iPhone with Sideloadly, AltStore or TrollStore.
 on:
   workflow_dispatch:
   push:
@@ -13,7 +10,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -24,6 +21,7 @@ jobs:
       - name: Build unsigned IPA
         run: |
           cd ios
+          sed -i '' 's/\r$//' build_ipa.sh
           chmod +x build_ipa.sh
           ./build_ipa.sh
 
